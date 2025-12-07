@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Roamly Travels | Book Trips That Feel Designed For You</title>
+
+<!-- Bootstrap 5 -->
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+rel="stylesheet"
+/>
+
+<!-- Google Font -->
+<link
+href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+rel="stylesheet"
+/>
+
+<style>
+:root {
+--tw-bg: #fdfaf6;
+--tw-surface: #ffffff;
+--tw-soft: #fff3e5;
+--tw-soft-blue: #e4f5ff;
+--tw-soft-green: #e8f7f3;
+--tw-primary: #00a1a7;   /* teal */
+--tw-primary-soft: rgba(0, 161, 167, 0.08);
+--tw-secondary: #ff7b6e; /* coral */
+--tw-accent: #ffbf3c;    /* warm amber */
+--tw-deep: #11334b;      /* deep blue */
+--tw-border: #e3ded6;
+--tw-text-main: #222222;
+--tw-text-muted: #6b7280;
+--tw-radius-lg: 22px;
+--tw-shadow-soft: 0 20px 40px rgba(15, 23, 42, 0.08);
+}
+
+* {
+box-sizing: border-box;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+margin: 0;
+font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont,
+"Segoe UI", sans-serif;
+background: radial-gradient(circle at top left, #fef3e8, var(--tw-bg) 40%, #ffffff);
+color: var(--tw-text-main);
+}
+
+a {
+text-decoration: none;
+}
+
+img {
+max-width: 100%;
+height: auto;
+display: block;
+}
+
+/* NAVBAR */
+.navbar {
+background: rgba(253, 250, 246, 0.96);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid var(--tw-border);
+}
+
+.navbar-brand {
+font-weight: 800;
+font-size: 1.1rem;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+color: var(--tw-deep);
+}
+
+.navbar-brand span {
+color: var(--tw-primary);
+}
+
+.nav-link {
+font-size: 0.9rem;
+font-weight: 500;
+color: var(--tw-text-muted) !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+color: var(--tw-primary) !important;
+}
+
+.btn-nav {
+border-radius: 999px;
+font-size: 0.85rem;
+padding: 0.45rem 1.1rem;
+font-weight: 600;
+border: 1px solid var(--tw-deep);
+color: #ffffff;
+background: var(--tw-deep);
+}
+
+.btn-nav:hover {
+background: #071b2b;
+border-color: #071b2b;
+color: #ffffff;
+}
+
+/* SECTIONS */
+section {
+padding: 5rem 0;
+}
+
+#hero {
+padding-top: 6rem;
+padding-bottom: 4rem;
+}
+
+.section-label {
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.18em;
+color: var(--tw-primary);
+margin-bottom: 0.3rem;
+}
+
+.section-title {
+font-weight: 800;
+font-size: 1.9rem;
+margin-bottom: 0.4rem;
+}
+
+.section-subtitle {
+color: var(--tw-text-muted);
+font-size: 0.96rem;
+max-width: 560px;
+}
+
+/* HERO */
+.hero-title {
+font-weight: 800;
+font-size: clamp(2.4rem, 4vw, 3.4rem);
+line-height: 1.05;
+margin-bottom: 0.7rem;
+}
+
+.hero-title span {
+color: var(--tw-secondary);
+}
+
+.hero-text {
+color: var(--tw-text-muted);
+font-size: 0.98rem;
+max-width: 520px;
+}
+
+.hero-badge {
+display: inline-flex;
+align-items: center;
+padding: 0.25rem 0.8rem;
+border-radius: 999px;
+background: #ffffff;
+border: 1px solid var(--tw-border);
+font-size: 0.8rem;
+color: var(--tw-text-muted);
+margin-bottom: 1rem;
+gap: 0.4rem;
+}
+
+.hero-badge span {
+width: 18px;
+height: 18px;
+border-radius: 999px;
+background: radial-gradient(circle at 30% 30%, #ffffff, var(--tw-secondary));
+}
+
+.hero-cta-main {
+border-radius: 999px;
+padding: 0.9rem 1.9rem;
+font-size: 0.9rem;
+font-weight: 600;
+border: none;
+background: linear-gradient(135deg, var(--tw-primary), #00c3a8);
+color: #ffffff;
+box-shadow: 0 16px 36px rgba(0, 161, 167, 0.3);
+}
+
+.hero-cta-main:hover {
+background: #00828f;
+}
+
+.hero-cta-secondary {
+border-radius: 999px;
+padding: 0.9rem 1.7rem;
+font-size: 0.9rem;
+font-weight: 600;
+border: 1px solid #d8d2c8;
+background: #ffffff;
+color: var(--tw-deep);
+}
+
+.hero-cta-secondary:hover {
+background: var(--tw-soft-blue);
+}
+
+.hero-meta {
+display: flex;
+flex-wrap: wrap;
+gap: 1.3rem;
+margin-top: 1.4rem;
+font-size: 0.85rem;
+color: var(--tw-text-muted);
+}
+
+.hero-meta strong {
+display: block;
+font-size: 1.05rem;
+color: var(--tw-secondary);
+}
+
+.hero-right {
+position: relative;
+}
+
+.hero-photo-card {
+background: var(--tw-surface);
+border-radius: var(--tw-radius-lg);
+padding: 1rem;
+box-shadow: var(--tw-shadow-soft);
+border: 1px solid var(--tw-border);
+position: relative;
+overflow: hidden;
+}
+
+.hero-photo-card img {
+border-radius: 18px;
+}
+
+.hero-floating-card {
+position: absolute;
+bottom: -10px;
+left: -5px;
+transform: translate(-10px, 10px);
+background: var(--tw-soft-blue);
+border-radius: 18px;
+padding: 0.7rem 0.9rem;
+font-size: 0.8rem;
+color: var(--tw-deep);
+box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
+display: flex;
+align-items: center;
+gap: 0.5rem;
+animation: float 7s ease-in-out infinite;
+}
+
+.hero-floating-card span {
+width: 28px;
+height: 28px;
+border-radius: 999px;
+background: #ffffff;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+font-size: 1.1rem;
+}
+
+.hero-floating-card-2 {
+position: absolute;
+top: -10px;
+right: -5px;
+transform: translate(5px, -10px);
+background: var(--tw-soft-green);
+border-radius: 18px;
+padding: 0.7rem 0.9rem;
+font-size: 0.8rem;
+color: var(--tw-deep);
+box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
+animation: float2 9s ease-in-out infinite;
+}
+
+@keyframes float {
+0%, 100% {
+transform: translate(-10px, 10px);
+}
+50% {
+transform: translate(0, 0);
+}
+}
+
+@keyframes float2 {
+0%, 100% {
+transform: translate(5px, -10px);
+}
+50% {
+transform: translate(-5px, 0);
+}
+}
+
+/* SEARCH BAR */
+.search-bar {
+background: #ffffff;
+border-radius: 999px;
+padding: 0.6rem 0.7rem;
+margin-top: 1.4rem;
+box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+border: 1px solid var(--tw-border);
+display: flex;
+flex-wrap: wrap;
+gap: 0.5rem;
+align-items: center;
+}
+
+.search-field {
+flex: 1 1 150px;
+padding: 0.4rem 0.8rem;
+border-right: 1px solid #ece5dd;
+min-width: 0;
+}
+
+.search-field:last-of-type {
+border-right: none;
+}
+
+.search-label {
+font-size: 0.7rem;
+text-transform: uppercase;
+letter-spacing: 0.16em;
+color: #9b9287;
+margin-bottom: 0.1rem;
+}
+
+.search-input {
+border: none;
+outline: none;
+font-size: 0.9rem;
+padding: 0;
+width: 100%;
+color: var(--tw-text-main);
+}
+
+.search-input::placeholder {
+color: #b6afa5;
+}
+
+.btn-search {
+border-radius: 999px;
+border: none;
+padding: 0.6rem 1.3rem;
+background: var(--tw-secondary);
+color: #ffffff;
+font-weight: 600;
+font-size: 0.9rem;
+white-space: nowrap;
+}
+
+.btn-search:hover {
+background: #ff614f;
+}
+
+/* TRUST / STATS */
+.trust-strip {
+background: var(--tw-soft);
+border-radius: 18px;
+padding: 1.1rem 1.3rem;
+border: 1px dashed #f1d3ae;
+display: flex;
+flex-wrap: wrap;
+gap: 1.1rem;
+margin-top: 2rem;
+font-size: 0.85rem;
+align-items: center;
+}
+
+.trust-stat {
+display: flex;
+flex-direction: column;
+gap: 0.1rem;
+color: var(--tw-text-muted);
+}
+
+.trust-stat strong {
+font-size: 1.05rem;
+color: var(--tw-deep);
+}
+
+/* DESTINATIONS */
+.dest-card {
+background: var(--tw-surface);
+border-radius: 20px;
+overflow: hidden;
+border: 1px solid var(--tw-border);
+box-shadow: var(--tw-shadow-soft);
+display: flex;
+flex-direction: column;
+height: 100%;
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dest-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 22px 40px rgba(15, 23, 42, 0.15);
+}
+
+.dest-img {
+height: 190px;
+object-fit: cover;
+}
+
+.dest-body {
+padding: 0.9rem 1rem 1rem;
+font-size: 0.86rem;
+color: var(--tw-text-muted);
+}
+
+.dest-title {
+font-size: 1rem;
+font-weight: 600;
+color: var(--tw-text-main);
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 0.15rem;
+}
+
+.dest-tag {
+font-size: 0.78rem;
+color: var(--tw-primary);
+background: var(--tw-primary-soft);
+border-radius: 999px;
+padding: 0.18rem 0.6rem;
+}
+
+.dest-meta {
+font-size: 0.78rem;
+color: var(--tw-text-muted);
+margin-top: 0.3rem;
+}
+
+/* PACKAGES / CAROUSEL-LIKE HORIZONTAL SCROLL */
+.horizontal-scroll {
+display: flex;
+gap: 1rem;
+overflow-x: auto;
+padding-bottom: 0.3rem;
+scroll-snap-type: x mandatory;
+}
+
+.horizontal-scroll::-webkit-scrollbar {
+height: 6px;
+}
+
+.horizontal-scroll::-webkit-scrollbar-thumb {
+background: #d6d3ce;
+border-radius: 999px;
+}
+
+.pkg-card {
+flex: 0 0 280px;
+scroll-snap-align: start;
+background: #ffffff;
+border-radius: 18px;
+border: 1px solid var(--tw-border);
+box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+overflow: hidden;
+display: flex;
+flex-direction: column;
+}
+
+.pkg-img {
+height: 160px;
+object-fit: cover;
+}
+
+.pkg-body {
+padding: 0.9rem 1rem 1rem;
+font-size: 0.85rem;
+}
+
+.pkg-title {
+font-size: 0.95rem;
+font-weight: 600;
+margin-bottom: 0.2rem;
+}
+
+.pkg-meta {
+font-size: 0.8rem;
+color: var(--tw-text-muted);
+}
+
+.pkg-footer {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-top: 0.5rem;
+font-size: 0.82rem;
+}
+
+.pkg-price {
+font-weight: 700;
+color: var(--tw-secondary);
+}
+
+.pkg-btn {
+font-size: 0.78rem;
+font-weight: 600;
+border-radius: 999px;
+border: none;
+background: var(--tw-primary-soft);
+color: var(--tw-primary);
+padding: 0.3rem 0.8rem;
+}
+
+/* EXPERIENCES */
+.chip {
+display: inline-flex;
+align-items: center;
+gap: 0.45rem;
+border-radius: 999px;
+padding: 0.3rem 0.8rem;
+font-size: 0.82rem;
+background: #ffffff;
+border: 1px solid var(--tw-border);
+margin: 0.2rem;
+color: var(--tw-text-muted);
+}
+
+.chip span {
+width: 9px;
+height: 9px;
+border-radius: 999px;
+background: var(--tw-secondary);
+}
+
+.experience-card {
+background: #ffffff;
+border-radius: 18px;
+border: 1px solid var(--tw-border);
+padding: 1rem 1.1rem;
+font-size: 0.88rem;
+color: var(--tw-text-muted);
+height: 100%;
+box-shadow: var(--tw-shadow-soft);
+}
+
+.experience-title {
+font-size: 0.97rem;
+font-weight: 600;
+color: var(--tw-text-main);
+margin-bottom: 0.2rem;
+}
+
+/* DEALS STRIP */
+.deals-strip {
+background: linear-gradient(90deg, #ffeedb, #ffe3ee);
+border-radius: 20px;
+padding: 1.1rem 1.4rem;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 1.1rem;
+border: 1px solid #ffd5cd;
+}
+
+.deals-text {
+font-size: 0.9rem;
+color: #7b341e;
+flex: 1 1 180px;
+}
+
+.badge-deal {
+border-radius: 999px;
+background: #ffffff;
+padding: 0.25rem 0.8rem;
+font-size: 0.8rem;
+color: #c05621;
+font-weight: 600;
+}
+
+.btn-deal {
+border-radius: 999px;
+padding: 0.6rem 1.3rem;
+background: var(--tw-deep);
+color: #ffffff;
+font-size: 0.9rem;
+font-weight: 600;
+border: none;
+white-space: nowrap;
+}
+
+.btn-deal:hover {
+background: #071b2b;
+}
+
+/* HOW IT WORKS */
+.step-card {
+background: #ffffff;
+border-radius: 18px;
+border: 1px solid var(--tw-border);
+padding: 0.9rem 1rem;
+display: flex;
+gap: 0.9rem;
+font-size: 0.88rem;
+color: var(--tw-text-muted);
+}
+
+.step-number {
+width: 28px;
+height: 28px;
+border-radius: 999px;
+background: var(--tw-primary-soft);
+color: var(--tw-primary);
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: 700;
+font-size: 0.9rem;
+}
+
+.step-title {
+font-size: 0.95rem;
+font-weight: 600;
+color: var(--tw-text-main);
+margin-bottom: 0.1rem;
+}
+
+/* STORIES SLIDER */
+.stories-shell {
+background: var(--tw-soft-green);
+border-radius: 22px;
+padding: 1.5rem 1.4rem 2.5rem;
+border: 1px solid #cce8dd;
+box-shadow: var(--tw-shadow-soft);
+position: relative;
+overflow: hidden;
+}
+
+.stories-track {
+display: flex;
+transition: transform 0.6s ease;
+}
+
+.story-slide {
+min-width: 100%;
+padding-right: 0.5rem;
+}
+
+.story-text {
+font-size: 0.92rem;
+color: var(--tw-text-muted);
+margin-bottom: 0.8rem;
+line-height: 1.6;
+}
+
+.story-name {
+font-size: 0.9rem;
+font-weight: 600;
+color: var(--tw-deep);
+}
+
+.story-meta {
+font-size: 0.8rem;
+color: var(--tw-primary);
+}
+
+.stories-controls {
+position: absolute;
+right: 1.1rem;
+bottom: 0.8rem;
+display: flex;
+gap: 0.4rem;
+}
+
+.stories-btn {
+width: 26px;
+height: 26px;
+border-radius: 999px;
+border: 1px solid #a5d5c3;
+background: #ffffff;
+color: var(--tw-text-muted);
+font-size: 0.8rem;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+}
+
+.stories-btn:hover {
+border-color: var(--tw-primary);
+color: var(--tw-primary);
+}
+
+/* GALLERY */
+.gallery-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+grid-auto-rows: 120px;
+gap: 0.6rem;
+}
+
+.gallery-item {
+border-radius: 18px;
+overflow: hidden;
+position: relative;
+}
+
+.gallery-item img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: transform 0.3s ease;
+}
+
+.gallery-item:hover img {
+transform: scale(1.05);
+}
+
+.gallery-item:nth-child(1),
+.gallery-item:nth-child(4) {
+grid-row: span 2;
+}
+
+.gallery-item:nth-child(3),
+.gallery-item:nth-child(6) {
+grid-column: span 2;
+}
+
+/* GUIDES / BLOG */
+.guide-card {
+background: #ffffff;
+border-radius: 18px;
+border: 1px solid var(--tw-border);
+padding: 1rem 1.1rem;
+height: 100%;
+font-size: 0.88rem;
+color: var(--tw-text-muted);
+box-shadow: var(--tw-shadow-soft);
+}
+
+.guide-title {
+font-size: 0.98rem;
+font-weight: 600;
+margin-bottom: 0.2rem;
+color: var(--tw-text-main);
+}
+
+.guide-tag {
+font-size: 0.75rem;
+color: var(--tw-primary);
+text-transform: uppercase;
+letter-spacing: 0.14em;
+}
+
+/* APP + NEWSLETTER */
+.app-shell {
+background: var(--tw-soft-blue);
+border-radius: 22px;
+padding: 1.6rem 1.5rem;
+border: 1px solid #cfe4f4;
+box-shadow: var(--tw-shadow-soft);
+}
+
+.app-badges img {
+height: 40px;
+width: auto;
+}
+
+.newsletter-form {
+display: flex;
+gap: 0.6rem;
+flex-wrap: wrap;
+margin-top: 0.8rem;
+}
+
+.newsletter-input {
+flex: 1 1 200px;
+border-radius: 999px;
+border: 1px solid #cbd2e6;
+padding: 0.55rem 0.9rem;
+font-size: 0.88rem;
+}
+
+.newsletter-btn {
+border-radius: 999px;
+border: none;
+padding: 0.6rem 1.3rem;
+background: var(--tw-deep);
+color: #ffffff;
+font-size: 0.88rem;
+font-weight: 600;
+white-space: nowrap;
+}
+
+.newsletter-btn:hover {
+background: #071b2b;
+}
+
+/* FAQ */
+.faq-item {
+border-bottom: 1px solid var(--tw-border);
+padding: 0.7rem 0;
+}
+
+.faq-q {
+font-size: 0.9rem;
+font-weight: 600;
+color: var(--tw-text-main);
+}
+
+.faq-a {
+font-size: 0.86rem;
+color: var(--tw-text-muted);
+margin-top: 0.2rem;
+}
+
+/* CONTACT / FOOTER BLOCK */
+.contact-shell {
+background: #ffffff;
+border-radius: 22px;
+border: 1px solid var(--tw-border);
+padding: 1.6rem 1.5rem;
+box-shadow: var(--tw-shadow-soft);
+}
+
+.contact-label {
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.16em;
+color: var(--tw-text-muted);
+}
+
+.form-control,
+.form-select {
+border-radius: 12px;
+border: 1px solid var(--tw-border);
+font-size: 0.9rem;
+padding: 0.55rem 0.8rem;
+background: #ffffff;
+}
+
+.form-control:focus,
+.form-select:focus {
+border-color: var(--tw-primary);
+box-shadow: 0 0 0 0.18rem rgba(0, 161, 167, 0.2);
+}
+
+textarea.form-control {
+min-height: 120px;
+resize: vertical;
+}
+
+footer {
+border-top: 1px solid var(--tw-border);
+padding: 1.4rem 0;
+font-size: 0.8rem;
+color: var(--tw-text-muted);
+background: #ffffff;
+margin-top: 2rem;
+}
+
+.footer-links a {
+color: var(--tw-text-muted);
+margin-left: 0.8rem;
+}
+
+.footer-links a:hover {
+color: var(--tw-primary);
+}
+
+/* SCROLL REVEAL */
+.reveal-on-scroll {
+opacity: 0;
+transform: translateY(32px);
+transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal-on-scroll[data-reveal="left"] {
+transform: translateX(-32px);
+}
+
+.reveal-on-scroll[data-reveal="right"] {
+transform: translateX(32px);
+}
+
+.reveal-visible {
+opacity: 1;
+transform: translate(0, 0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 991.98px) {
+#hero {
+padding-top: 5.5rem;
+}
+
+.hero-title,
+.hero-text,
+.hero-meta {
+text-align: center;
+}
+
+.hero-meta {
+justify-content: center;
+}
+
+.hero-cta-wrapper {
+justify-content: center;
+}
+
+.hero-photo-card {
+margin-top: 1.2rem;
+}
+
+.search-bar {
+border-radius: 18px;
+}
+
+.search-field {
+flex: 1 1 100%;
+border-right: none;
+border-bottom: 1px solid #ece5dd;
+}
+
+.search-field:last-of-type {
+border-bottom: none;
+}
+}
+
+@media (max-width: 767.98px) {
+.section-title {
+font-size: 1.6rem;
+}
+
+.gallery-grid {
+grid-template-columns: repeat(2, 1fr);
+grid-auto-rows: 110px;
+}
+
+.gallery-item:nth-child(1),
+.gallery-item:nth-child(3),
+.gallery-item:nth-child(4),
+.gallery-item:nth-child(6) {
+grid-column: span 1;
+grid-row: span 1;
+}
+}
+
+@media (max-width: 575.98px) {
+.trust-strip {
+flex-direction: column;
+align-items: flex-start;
+}
+}
+</style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+<div class="container">
+<a class="navbar-brand" href="#hero">
+Roam<span>ly</span> Travels
+</a>
+
+<button
+class="navbar-toggler"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#mainNavbar"
+aria-controls="mainNavbar"
+aria-expanded="false"
+aria-label="Toggle navigation"
+>
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="mainNavbar">
+<ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+<li class="nav-item">
+<a class="nav-link active" href="#hero">Home</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#destinations">Destinations</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#packages">Packages</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#experiences">Experiences</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#stories">Stories</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#guides">Guides</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#contact">Contact</a>
+</li>
+</ul>
+<a href="#contact" class="btn btn-nav ms-lg-3 mt-2 mt-lg-0">
+Plan a trip
+</a>
+</div>
+</div>
+</nav>
+
+<!-- 1. HERO + SEARCH -->
+<section id="hero">
+<div class="container">
+<div class="row align-items-center g-4">
+<div class="col-lg-6">
+<div class="hero-badge reveal-on-scroll" data-reveal="up">
+<span></span>
+Trusted by 50,000+ travelers worldwide
+</div>
+<h1 class="hero-title reveal-on-scroll" data-reveal="up">
+Book trips that feel<br />designed <span>just for you</span>.
+</h1>
+<p class="hero-text mb-4 reveal-on-scroll" data-reveal="up">
+Roamly Travels helps you discover, compare and book curated stays and
+experiences across the world – from weekend escapes to dream
+adventures.
+</p>
+<div class="d-flex flex-wrap gap-3 hero-cta-wrapper reveal-on-scroll" data-reveal="up">
+<a href="#packages" class="btn hero-cta-main">Browse trips</a>
+<a href="#how" class="btn hero-cta-secondary">How it works</a>
+</div>
+
+<div class="search-bar reveal-on-scroll" data-reveal="up">
+<div class="search-field">
+<div class="search-label">Where</div>
+<input
+type="text"
+class="search-input"
+placeholder="City, country, or region"
+/>
+</div>
+<div class="search-field">
+<div class="search-label">Dates</div>
+<input
+type="text"
+class="search-input"
+placeholder="Add dates"
+/>
+</div>
+<div class="search-field">
+<div class="search-label">Travelers</div>
+<input
+type="text"
+class="search-input"
+placeholder="2 adults · 0 children"
+/>
+</div>
+<button class="btn-search" type="button">
+Search trips
+</button>
+</div>
+
+<div class="trust-strip reveal-on-scroll" data-reveal="up">
+<div class="trust-stat">
+<strong>4.9/5</strong>
+Average traveler rating
+</div>
+<div class="trust-stat">
+<strong>90+</strong>
+Countries in our network
+</div>
+<div class="trust-stat">
+<strong>24/7</strong>
+Travel support team
+</div>
+</div>
+</div>
+
+<div class="col-lg-6 hero-right">
+<div class="hero-photo-card reveal-on-scroll" data-reveal="right">
+<img
+src="https://images.pexels.com/photos/286763/pexels-photo-286763.jpeg?auto=compress&cs=tinysrgb&w=900"
+alt="Aerial view of tropical beach with turquoise water"
+/>
+<div class="hero-floating-card">
+<span>✈️</span>
+<div>
+<strong style="font-size: 0.85rem;">Dhaka → Bali</strong><br />
+From $799 · 6 nights · flights + stay
+</div>
+</div>
+<div class="hero-floating-card-2">
+Flexible dates · Free cancellation on many stays
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 2. DESTINATIONS -->
+<section id="destinations">
+<div class="container">
+<div class="d-flex flex-wrap justify-content-between align-items-end mb-3">
+<div>
+<div class="section-label reveal-on-scroll" data-reveal="left">
+Top destinations
+</div>
+<h2 class="section-title mb-1 reveal-on-scroll" data-reveal="left">
+Places travelers love right now
+</h2>
+<p class="section-subtitle mb-0 reveal-on-scroll" data-reveal="left">
+These are sample highlights. Later, you can load them from your
+database and filter by season and budget.
+</p>
+</div>
+<div class="reveal-on-scroll" data-reveal="right">
+<a href="#packages" style="font-size: 0.88rem; font-weight: 600; color: var(--tw-primary);">
+See recommended trips →
+</a>
+</div>
+</div>
+
+<div class="row g-3">
+<div class="col-md-3 reveal-on-scroll" data-reveal="up">
+<div class="dest-card">
+<img
+class="dest-img"
+src="https://images.pexels.com/photos/1430677/pexels-photo-1430677.jpeg?auto=compress&cs=tinysrgb&w=900"
+alt="Santorini white buildings with blue domes above the sea"
+/>
+<div class="dest-body">
+<div class="dest-title">
+Santorini
+<span class="dest-tag">Greece</span>
+</div>
+<div class="dest-meta">
+Sunset views · Cliffside stays · Island hopping
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-3 reveal-on-scroll" data-reveal="up">
+<div class="dest-card">
+<img
+class="dest-img"
+src="https://images.pexels.com/photos/672532/pexels-photo-672532.jpeg?auto=compress&cs=tinysrgb&w=900"
+alt="Night view of city skyline and harbor in Hong Kong"
+/>
+<div class="dest-body">
+<div class="dest-title">
+Hong Kong
+<span class="dest-tag">Asia</span>
+</div>
+<div class="dest-meta">
+Food tours · Skyline nights · Street markets
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-3 reveal-on-scroll" data-reveal="up">
+<div class="dest-card">
+<img
+class="dest-img"
+src="https://images.pexels.com/photos/248797/pexels-photo-248797.jpeg?auto=compress&cs=tinysrgb&w=900"
+alt="Snow-covered mountain range in Switzerland"
+/>
+<div class="dest-body">
+<div class="dest-title">
+Interlaken
+<span class="dest-tag">Switzerland</span>
+</div>
+<div class="dest-meta">
+Alpine lakes · Scenic trains · Ski &amp; snow
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-3 reveal-on-scroll" data-reveal="up">
+<div class="dest-card">
+<img
+class="dest-img"
+src="https://images.pexels.com/photos/208745/pexels-photo-208745.jpeg?auto=compress&cs=tinysrgb&w=900"
+alt="Palm trees and beach at sunset in Bali"
+/>
+<div class="dest-body">
+<div class="dest-title">
+Bali
+<span class="dest-tag">Indonesia</span>
+</div>
+<div class="dest-meta">
+Villas with pools · Surf spots · Rice terraces
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 3. PACKAGES (HORIZONTAL SCROLL) -->
+<section id="packages">
+<div class="container">
+<div class="d-flex flex-wrap justify-content-between align-items-end mb-3">
+<div>
+<div class="section-label reveal-on-scroll" data-reveal="left">
+Curated trips
+</div>
+<h2 class="section-title mb-1 reveal-on-scroll" data-reveal="left">
+Popular packages for your next break
+</h2>
+<p class="section-subtitle mb-0 reveal-on-scroll" data-reveal="left">
+Slide to explore sample packages. In your backend, you can sort these
+by price, rating or popularity.
+</p>
+</div>
+<div class="reveal-on-scroll" data-reveal="right">
+<span style="font-size: 0.82rem; color: var(--tw-text-muted);">
+Swipe sideways on mobile →
+</span>
+</div>
+</div>
+
+<div class="horizontal-scroll reveal-on-scroll" data-reveal="up">
+<div class="pkg-card">
+<img
+class="pkg-img"
+src="https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=900"
+alt="Couple standing on cliff looking at sea"
+/>
+<div class="pkg-body">
+<div class="pkg-title">Romantic Santorini Escape</div>
+<div class="pkg-meta">
+5 nights · Breakfast included · Airport transfers
+</div>
+<div class="pkg-footer">
+<span class="pkg-price">$899</span>
+<button class="pkg-btn" type="button">View details</button>
+</div>
+</div>
+</div>
+
+<div class="pkg-card">
+<img
+class="pkg-img"
+src="https://images.pexels.com/photos/346885/pexels-photo-346885.jpeg?auto=compress&cs=tinysrgb&w=900"
+alt="Group of friends hiking on a mountain trail"
+/>
+<div class="pkg-body">
+<div class="pkg-title">Swiss Alps Adventure Week</div>
+<div class="pkg-meta">
+7 nights · Guided hikes · Scenic train passes
+</div>
+<div class="pkg-footer">
+<span class="pkg-price">$1,250</span>
+<button class="pkg-btn" type="button">View details</button>
+</div>
+</div>
+</div>
+
+<div class="pkg-card">
+<img
+class="pkg-img"
+src="https://images.unsplash.com/photo-1493558103817-58b2924bce98"
+alt="Skyline of city buildings with river at sunset"
+/>
+<div class="pkg-body">
+<div class="pkg-title">Tokyo &amp; Kyoto City Lights</div>
+<div class="pkg-meta">
+6 nights · Rail pass · City tours &amp; food tasting
+</div>
+<div class="pkg-footer">
+<span class="pkg-price">$1,480</span>
+<button class="pkg-btn" type="button">View details</button>
+</div>
+</div>
+</div>
+
+<div class="pkg-card">
+<img
+class="pkg-img"
+src="https://images.pexels.com/photos/2253643/pexels-photo-2253643.jpeg?auto=compress&cs=tinysrgb&w=900"
+alt="Beach hammock with turquoise water in the background"
+/>
+<div class="pkg-body">
+<div class="pkg-title">Bali Slow Travel Retreat</div>
+<div class="pkg-meta">
+8 nights · Private villa · Spa &amp; yoga sessions
+</div>
+<div class="pkg-footer">
+<span class="pkg-price">$1,050</span>
+<button class="pkg-btn" type="button">View details</button>
+</div>
+</div>
+</div>
+
+<div class="pkg-card">
+<img
+class="pkg-img"
+src="https://images.pexels.com/photos/1430675/pexels-photo-1430675.jpeg?auto=compress&cs=tinysrgb&w=900"
+alt="Colorful hot air balloons flying over Cappadocia"
+/>
+<div class="pkg-body">
+<div class="pkg-title">Cappadocia Balloon Sunrise</div>
+<div class="pkg-meta">
+4 nights · Cave hotel · Balloon &amp; city tour
+</div>
+<div class="pkg-footer">
+<span class="pkg-price">$670</span>
+<button class="pkg-btn" type="button">View details</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 4. EXPERIENCES -->
+<section id="experiences">
+<div class="container">
+<div class="row g-4 align-items-start">
+<div class="col-lg-5">
+<div class="section-label reveal-on-scroll" data-reveal="left">
+Trip styles
+</div>
+<h2 class="section-title mb-2 reveal-on-scroll" data-reveal="left">
+Trips for every kind of traveler
+</h2>
+<p class="section-subtitle mb-3 reveal-on-scroll" data-reveal="left">
+Show visitors how they can filter by experience types. Later, your
+backend can use these chips to drive search filters.
+</p>
+
+<div class="reveal-on-scroll" data-reveal="up">
+<div class="chip"><span></span> Beach &amp; islands</div>
+<div class="chip"><span></span> City breaks</div>
+<div class="chip"><span></span> Mountains &amp; hiking</div>
+<div class="chip"><span></span> Honeymoon &amp; romance</div>
+<div class="chip"><span></span> Family friendly</div>
+<div class="chip"><span></span> Budget trips</div>
+<div class="chip"><span></span> Luxury &amp; boutique</div>
+<div class="chip"><span></span> Workations &amp; remote</div>
+</div>
+</div>
+
+<div class="col-lg-7">
+<div class="row g-3">
+<div class="col-md-6 reveal-on-scroll" data-reveal="up">
+<div class="experience-card">
+<div class="experience-title">For the adventure seeker</div>
+Camp under stars, chase sunrise hikes and try activities like
+rafting, canyoning and paragliding with trusted local guides.
+</div>
+</div>
+<div class="col-md-6 reveal-on-scroll" data-reveal="up">
+<div class="experience-card">
+<div class="experience-title">For the slow traveler</div>
+Stay in fewer places for longer, with cozy stays, local cafes and
+flexible day trips rather than packed itineraries.
+</div>
+</div>
+<div class="col-md-6 reveal-on-scroll" data-reveal="up">
+<div class="experience-card">
+<div class="experience-title">For families</div>
+Kid-friendly stays, shorter transfers and activities that work
+for different ages, from theme parks to calm beaches.
+</div>
+</div>
+<div class="col-md-6 reveal-on-scroll" data-reveal="up">
+<div class="experience-card">
+<div class="experience-title">For remote workers</div>
+Reliable Wi-Fi stays, quiet spaces and weekend trips nearby so
+you can blend workdays with exploration.
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 5. DEALS STRIP -->
+<section id="deals">
+<div class="container">
+<div class="deals-strip reveal-on-scroll" data-reveal="up">
+<div class="badge-deal">Limited winter deals</div>
+<div class="deals-text">
+Save up to 35% on selected European stays this winter season when you
+book before the end of the month.
+</div>
+<button class="btn-deal" type="button">
+View winter offers
+</button>
+</div>
+</div>
+</section>
+
+<!-- 6. HOW IT WORKS -->
+<section id="how">
+<div class="container">
+<div class="row g-4 align-items-start">
+<div class="col-lg-5">
+<div class="section-label reveal-on-scroll" data-reveal="left">
+How it works
+</div>
+<h2 class="section-title mb-2 reveal-on-scroll" data-reveal="left">
+Plan with us in four steps
+</h2>
+<p class="section-subtitle mb-3 reveal-on-scroll" data-reveal="left">
+Use this to explain your booking flow. Later, connect each step to a
+real page or feature.
+</p>
+</div>
+<div class="col-lg-7">
+<div class="vstack gap-2">
+<div class="step-card reveal-on-scroll" data-reveal="up">
+<div class="step-number">1</div>
+<div>
+<div class="step-title">Tell us your dates &amp; style</div>
+Search trips directly or send us a short brief with where,
+when and your budget range.
+</div>
+</div>
+<div class="step-card reveal-on-scroll" data-reveal="up">
+<div class="step-number">2</div>
+<div>
+<div class="step-title">Compare curated options</div>
+We suggest a few route and stay combinations you can tweak. You
+pick what feels right.
+</div>
+</div>
+<div class="step-card reveal-on-scroll" data-reveal="up">
+<div class="step-number">3</div>
+<div>
+<div class="step-title">Book in one secure place</div>
+Confirm flights, stays and experiences in one booking, with
+transparent pricing and support.
+</div>
+</div>
+<div class="step-card reveal-on-scroll" data-reveal="up">
+<div class="step-number">4</div>
+<div>
+<div class="step-title">Travel with a live itinerary</div>
+Get your plans on mobile with real-time updates, directions and
+support chat if anything changes.
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 7. STORIES (TESTIMONIAL SLIDER) -->
+<section id="stories">
+<div class="container">
+<div class="row g-4 align-items-start">
+<div class="col-lg-6">
+<div class="section-label reveal-on-scroll" data-reveal="left">
+Traveler stories
+</div>
+<h2 class="section-title mb-2 reveal-on-scroll" data-reveal="left">
+What people say about Roamly
+</h2>
+<p class="section-subtitle mb-3 reveal-on-scroll" data-reveal="left">
+Replace these quotes later with real reviews pulled from your
+database or a reviews API.
+</p>
+
+<div class="stories-shell reveal-on-scroll" data-reveal="up">
+<div class="stories-track" id="storiesTrack">
+<div class="story-slide">
+<p class="story-text">
+“We usually plan trips ourselves, but this time we had no time.
+Roamly built us a Bali itinerary with just the right mix of
+relaxing and exploring. Support team answered quickly when our
+flight changed.”
+</p>
+<div class="story-name">Anika &amp; Farhan</div>
+<div class="story-meta">Bali · 8 nights · Honeymoon</div>
+</div>
+<div class="story-slide">
+<p class="story-text">
+“Traveling with two kids under 7 is stressful. They helped us
+pick family stays and shorter journeys. The hotel transfers
+and tickets being pre-booked made all the difference.”
+</p>
+<div class="story-name">Reza family</div>
+<div class="story-meta">Singapore &amp; Malaysia · Family trip</div>
+</div>
+<div class="story-slide">
+<p class="story-text">
+“I wanted a solo Europe trip and was nervous. They suggested a
+safe route, hostels plus a few nicer stays, and flexible train
+passes so I could decide on the go.”
+</p>
+<div class="story-name">Mina</div>
+<div class="story-meta">Interrail · 3 weeks · Solo</div>
+</div>
+</div>
+<div class="stories-controls">
+<button class="stories-btn" id="prevStory" type="button">&#8249;</button>
+<button class="stories-btn" id="nextStory" type="button">&#8250;</button>
+</div>
+</div>
+</div>
+
+<!-- 8. GALLERY -->
+<div class="col-lg-6">
+<div class="section-label reveal-on-scroll" data-reveal="right">
+Photo gallery
+</div>
+<h2 class="section-title mb-2 reveal-on-scroll" data-reveal="right">
+Moments from journeys we loved
+</h2>
+<p class="section-subtitle mb-3 reveal-on-scroll" data-reveal="right">
+Use these as placeholders. Later, connect this grid to real
+galleries grouped by destination or hashtag.
+</p>
+<div class="gallery-grid reveal-on-scroll" data-reveal="up">
+<div class="gallery-item">
+<img
+src="https://images.pexels.com/photos/248797/pexels-photo-248797.jpeg?auto=compress&cs=tinysrgb&w=900"
+alt="Train traveling through snowy mountains"
+/>
+</div>
+<div class="gallery-item">
+<img
+src="https://images.pexels.com/photos/346885/pexels-photo-346885.jpeg?auto=compress&cs=tinysrgb&w=900"
+alt="People hiking in a mountain valley"
+/>
+</div>
+<div class="gallery-item">
+<img
+src="https://images.pexels.com/photos/346851/pexels-photo-346851.jpeg?auto=compress&cs=tinysrgb&w=900"
+alt="Desert with camel caravan at sunset"
+/>
+</div>
+<div class="gallery-item">
+<img
+src="https://images.pexels.com/photos/210205/pexels-photo-210205.jpeg?auto=compress&cs=tinysrgb&w=900"
+alt="City street with colorful buildings"
+/>
+</div>
+<div class="gallery-item">
+<img
+src="https://images.pexels.com/photos/2486168/pexels-photo-2486168.jpeg?auto=compress&cs=tinysrgb&w=900"
+alt="Boats floating in a clear blue bay"
+/>
+</div>
+<div class="gallery-item">
+<img
+src="https://images.pexels.com/photos/451426/pexels-photo-451426.jpeg?auto=compress&cs=tinysrgb&w=900"
+alt="Old town with narrow street and lights"
+/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 9. TRAVEL GUIDES / BLOG -->
+<section id="guides">
+<div class="container">
+<div class="text-center mb-4">
+<div class="section-label reveal-on-scroll" data-reveal="up">
+Travel guides
+</div>
+<h2 class="section-title reveal-on-scroll" data-reveal="up">
+Learn before you book
+</h2>
+<p class="section-subtitle mx-auto reveal-on-scroll" data-reveal="up">
+Preview a content strategy: city guides, packing lists and tips. Later,
+render these cards from your blog or CMS.
+</p>
+</div>
+
+<div class="row g-3">
+<div class="col-md-4 reveal-on-scroll" data-reveal="left">
+<div class="guide-card">
+<div class="guide-tag">Guide · Europe</div>
+<div class="guide-title">7 beginner-friendly cities for your first Europe trip</div>
+<p>
+A simple route with walkable cities, easy trains and lots of free
+things to do.
+</p>
+<p style="font-size: 0.8rem; color: var(--tw-text-muted);">
+8 min read · Sample article
+</p>
+</div>
+</div>
+<div class="col-md-4 reveal-on-scroll" data-reveal="up">
+<div class="guide-card">
+<div class="guide-tag">Checklist</div>
+<div class="guide-title">What to pack for a 10-day island holiday</div>
+<p>
+Clothes, tech and documents covered, with a printable packing
+checklist.
+</p>
+<p style="font-size: 0.8rem; color: var(--tw-text-muted);">
+5 min read · Sample article
+</p>
+</div>
+</div>
+<div class="col-md-4 reveal-on-scroll" data-reveal="right">
+<div class="guide-card">
+<div class="guide-tag">Tips</div>
+<div class="guide-title">How to get more from your travel budget</div>
+<p>
+Smart flight searches, flexible dates and destinations that stretch
+your money further.
+</p>
+<p style="font-size: 0.8rem; color: var(--tw-text-muted);">
+7 min read · Sample article
+</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 10. APP + NEWSLETTER CTA -->
+<section id="app">
+<div class="container">
+<div class="row g-4 align-items-center">
+<div class="col-lg-6">
+<div class="app-shell reveal-on-scroll" data-reveal="left">
+<div class="section-label">On the go</div>
+<h2 class="section-title mb-2">
+Keep your trips in your pocket
+</h2>
+<p class="section-subtitle mb-3">
+Use this section later to link to your real Android / iOS apps or a
+web app. For now it shows you’re thinking about mobile experience.
+</p>
+<div class="app-badges d-flex flex-wrap gap-2 mb-3">
+<!-- Placeholder badge images -->
+<img
+src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+alt="Download on the App Store badge"
+/>
+<img
+src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+alt="Get it on Google Play badge"
+/>
+</div>
+<p class="section-subtitle mb-1" style="font-size: 0.86rem;">
+Prefer email? Get a monthly digest of new routes, deals and travel
+tips.
+</p>
+<div class="newsletter-form">
+<input
+type="email"
+class="newsletter-input"
+placeholder="you@example.com"
+/>
+<button class="newsletter-btn" type="button">
+Join newsletter
+</button>
+</div>
+</div>
+</div>
+
+<div class="col-lg-6">
+<div class="contact-shell reveal-on-scroll" data-reveal="right">
+<div class="section-label">FAQ &amp; support</div>
+<h3 class="mb-2" style="font-weight: 700; font-size: 1.2rem;">
+Before you message us, here are some quick answers
+</h3>
+<div class="faq-item">
+<div class="faq-q">Do you handle visas?</div>
+<div class="faq-a">
+We don’t process visas, but we share guidance and documents many
+embassies ask for.
+</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">Can I book only hotels or only flights?</div>
+<div class="faq-a">
+Yes. Packages are suggestions — you can book flights, stays or
+experiences separately.
+</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">What if my flight is delayed or canceled?</div>
+<div class="faq-a">
+Our support team can help adjust stays and transfers where
+possible. Some bookings include flexible options.
+</div>
+</div>
+<div class="faq-item mb-0">
+<div class="faq-q">Do you charge planning fees?</div>
+<div class="faq-a">
+Many trips include our planning support for free. Some custom
+itineraries may have a small fee.
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 11. CONTACT -->
+<section id="contact">
+<div class="container">
+<div class="row g-4 align-items-start">
+<div class="col-lg-6">
+<div class="section-label reveal-on-scroll" data-reveal="left">
+Contact
+</div>
+<h2 class="section-title mb-2 reveal-on-scroll" data-reveal="left">
+Plan your next trip with Roamly
+</h2>
+<p class="section-subtitle mb-3 reveal-on-scroll" data-reveal="left">
+This form is just a front-end skeleton. Later, connect it to your
+backend to store leads or trigger emails.
+</p>
+
+<form class="contact-shell reveal-on-scroll" data-reveal="up">
+<div class="mb-3">
+<div class="contact-label mb-1">Name</div>
+<input type="text" class="form-control" placeholder="Your full name" />
+</div>
+<div class="mb-3">
+<div class="contact-label mb-1">Email</div>
+<input type="email" class="form-control" placeholder="you@example.com" />
+</div>
+<div class="mb-3">
+<div class="contact-label mb-1">Where from?</div>
+<input type="text" class="form-control" placeholder="City / Country" />
+</div>
+<div class="mb-3">
+<div class="contact-label mb-1">Where to?</div>
+<input type="text" class="form-control" placeholder="Destination idea or region" />
+</div>
+<div class="mb-3">
+<div class="contact-label mb-1">Budget range (optional)</div>
+<select class="form-select">
+<option selected disabled>Choose a range</option>
+<option>Under $500</option>
+<option>$500 – $1,000</option>
+<option>$1,000 – $2,000</option>
+<option>$2,000+</option>
+</select>
+</div>
+<div class="mb-3">
+<div class="contact-label mb-1">Tell us about your plans</div>
+<textarea
+class="form-control"
+placeholder="Who is traveling, when, and what kind of trip you want."
+></textarea>
+</div>
+<button type="submit" class="btn hero-cta-main">
+Send trip request
+</button>
+<p class="section-subtitle mt-3 mb-0" style="font-size: 0.85rem;">
+Or reach us directly:
+<strong>travel@roamly.com</strong> ·
+<strong>+1 (555) 987-6543</strong>
+</p>
+</form>
+</div>
+
+<div class="col-lg-6">
+<div class="contact-shell reveal-on-scroll" data-reveal="right" style="height: 260px; display: flex; align-items: center; justify-content: center; text-align: center;">
+<span class="section-subtitle" style="max-width: 360px;">
+Map placeholder — embed a map to your main office or showcase that
+you operate fully online and support travelers globally.
+</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 12. FOOTER -->
+<footer>
+<div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+<div class="mb-2 mb-md-0">
+&copy; <span id="year"></span> Roamly Travels. All rights reserved.
+</div>
+<div class="footer-links">
+<a href="#hero">Home</a>
+<a href="#destinations">Destinations</a>
+<a href="#packages">Packages</a>
+<a href="#contact">Contact</a>
+</div>
+</div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Scroll reveal + stories slider -->
+<script>
+// Year
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Scroll reveal
+const revealEls = document.querySelectorAll(".reveal-on-scroll");
+const observer = new IntersectionObserver(
+(entries) => {
+entries.forEach((entry) => {
+if (entry.isIntersecting) {
+entry.target.classList.add("reveal-visible");
+observer.unobserve(entry.target);
+}
+});
+},
+{ threshold: 0.18 }
+);
+revealEls.forEach((el) => observer.observe(el));
+
+// Stories slider
+const storiesTrack = document.getElementById("storiesTrack");
+const prevStory = document.getElementById("prevStory");
+const nextStory = document.getElementById("nextStory");
+const storySlides = document.querySelectorAll("#storiesTrack .story-slide");
+let currentStory = 0;
+
+function updateStorySlider() {
+storiesTrack.style.transform = `translateX(-${currentStory * 100}%)`;
+}
+
+nextStory.addEventListener("click", () => {
+currentStory = (currentStory + 1) % storySlides.length;
+updateStorySlider();
+});
+
+prevStory.addEventListener("click", () => {
+currentStory = (currentStory - 1 + storySlides.length) % storySlides.length;
+updateStorySlider();
+});
+
+setInterval(() => {
+currentStory = (currentStory + 1) % storySlides.length;
+updateStorySlider();
+}, 9000);
+</script>
+</body>
+</html>
